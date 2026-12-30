@@ -3,3 +3,4 @@ set -eu
 cd "$(dirname "$0")"
 node test/check.cjs "$@"
 node test/ui.cjs
+python3 -m unittest discover -s test -p 'store_test.py' -v
