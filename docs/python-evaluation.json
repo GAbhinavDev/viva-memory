@@ -1,0 +1,600 @@
+{
+  "metrics": {
+    "retrieval": {
+      "source_hits": 16,
+      "answerable": 16,
+      "abstentions": 3,
+      "unanswerable": 4,
+      "memory_uses": 0
+    },
+    "memory": {
+      "source_hits": 16,
+      "answerable": 16,
+      "abstentions": 3,
+      "unanswerable": 4,
+      "memory_uses": 17
+    },
+    "afterDeletion": {
+      "source_hits": 16,
+      "answerable": 16,
+      "abstentions": 3,
+      "unanswerable": 4,
+      "memory_uses": 0
+    },
+    "evidence_fragment_coverage": {
+      "retrieval": 16,
+      "memory": 7,
+      "controlB": 16,
+      "afterDeletion": 16
+    },
+    "preference_form": {
+      "returned": 17,
+      "A_short": 17,
+      "B_full": 17
+    },
+    "deleted_references": 0,
+    "cross_account_references": 0
+  },
+  "rows": [
+    {
+      "question": "How does lease expiry allow acquire?",
+      "expected": "lease",
+      "retrieval": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it. The TTL bounds the lease duration. This does not make a late writer safe.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it. The TTL bounds the lease duration. This does not make a late writer safe.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it. The TTL bounds the lease duration. This does not make a late writer safe.",
+        "memory": null
+      }
+    },
+    {
+      "question": "How does lease TTL bound reservation?",
+      "expected": "lease",
+      "retrieval": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it. The TTL bounds the lease duration. This does not make a late writer safe.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it. The TTL bounds the lease duration. This does not make a late writer safe.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it. The TTL bounds the lease duration. This does not make a late writer safe.",
+        "memory": null
+      }
+    },
+    {
+      "question": "Why compare token on release?",
+      "expected": "release",
+      "retrieval": {
+        "abstained": false,
+        "source": "release",
+        "excerpt": "Release compares the caller's token with the current owner's token. A late cancellation with an old token cannot remove the newer lease.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "release",
+        "excerpt": "Release compares the caller's token with the current owner's token.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "release",
+        "excerpt": "Release compares the caller's token with the current owner's token. A late cancellation with an old token cannot remove the newer lease.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "release",
+        "excerpt": "Release compares the caller's token with the current owner's token. A late cancellation with an old token cannot remove the newer lease.",
+        "memory": null
+      }
+    },
+    {
+      "question": "How does late cancellation check owner?",
+      "expected": "release",
+      "retrieval": {
+        "abstained": false,
+        "source": "release",
+        "excerpt": "Release compares the caller's token with the current owner's token. A late cancellation with an old token cannot remove the newer lease.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "release",
+        "excerpt": "Release compares the caller's token with the current owner's token.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "release",
+        "excerpt": "Release compares the caller's token with the current owner's token. A late cancellation with an old token cannot remove the newer lease.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "release",
+        "excerpt": "Release compares the caller's token with the current owner's token. A late cancellation with an old token cannot remove the newer lease.",
+        "memory": null
+      }
+    },
+    {
+      "question": "Why use a fencing counter for stale writes?",
+      "expected": "fence",
+      "retrieval": {
+        "abstained": false,
+        "source": "fence",
+        "excerpt": "A fencing counter increases when a new holder acquires a lease. A downstream service must compare the fence and reject stale writes.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "fence",
+        "excerpt": "A fencing counter increases when a new holder acquires a lease.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "fence",
+        "excerpt": "A fencing counter increases when a new holder acquires a lease. A downstream service must compare the fence and reject stale writes.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "fence",
+        "excerpt": "A fencing counter increases when a new holder acquires a lease. A downstream service must compare the fence and reject stale writes.",
+        "memory": null
+      }
+    },
+    {
+      "question": "How does downstream reject stale fence?",
+      "expected": "fence",
+      "retrieval": {
+        "abstained": false,
+        "source": "fence",
+        "excerpt": "A fencing counter increases when a new holder acquires a lease. A downstream service must compare the fence and reject stale writes.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "fence",
+        "excerpt": "A fencing counter increases when a new holder acquires a lease.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "fence",
+        "excerpt": "A fencing counter increases when a new holder acquires a lease. A downstream service must compare the fence and reject stale writes.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "fence",
+        "excerpt": "A fencing counter increases when a new holder acquires a lease. A downstream service must compare the fence and reject stale writes.",
+        "memory": null
+      }
+    },
+    {
+      "question": "How does journal checksum identify corruption?",
+      "expected": "journal",
+      "retrieval": {
+        "abstained": false,
+        "source": "journal",
+        "excerpt": "A journal records changes for replay after restart. Checksums detect corruption; a truncated tail is treated differently from a complete bad record.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "journal",
+        "excerpt": "A journal records changes for replay after restart.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "journal",
+        "excerpt": "A journal records changes for replay after restart. Checksums detect corruption; a truncated tail is treated differently from a complete bad record.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "journal",
+        "excerpt": "A journal records changes for replay after restart. Checksums detect corruption; a truncated tail is treated differently from a complete bad record.",
+        "memory": null
+      }
+    },
+    {
+      "question": "What happens to truncated journal tail after restart?",
+      "expected": "journal",
+      "retrieval": {
+        "abstained": false,
+        "source": "journal",
+        "excerpt": "A journal records changes for replay after restart. Checksums detect corruption; a truncated tail is treated differently from a complete bad record.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "journal",
+        "excerpt": "A journal records changes for replay after restart.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "journal",
+        "excerpt": "A journal records changes for replay after restart. Checksums detect corruption; a truncated tail is treated differently from a complete bad record.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "journal",
+        "excerpt": "A journal records changes for replay after restart. Checksums detect corruption; a truncated tail is treated differently from a complete bad record.",
+        "memory": null
+      }
+    },
+    {
+      "question": "How many bytes in a page?",
+      "expected": "page",
+      "retrieval": {
+        "abstained": false,
+        "source": "page",
+        "excerpt": "A LeafPage page is 4096 bytes in this exercise. A checksum protects its encoded contents against accidental corruption.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "page",
+        "excerpt": "A LeafPage page is 4096 bytes in this exercise.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "page",
+        "excerpt": "A LeafPage page is 4096 bytes in this exercise. A checksum protects its encoded contents against accidental corruption.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "page",
+        "excerpt": "A LeafPage page is 4096 bytes in this exercise. A checksum protects its encoded contents against accidental corruption.",
+        "memory": null
+      }
+    },
+    {
+      "question": "What does page checksum protect?",
+      "expected": "page",
+      "retrieval": {
+        "abstained": false,
+        "source": "page",
+        "excerpt": "A LeafPage page is 4096 bytes in this exercise. A checksum protects its encoded contents against accidental corruption.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "page",
+        "excerpt": "A LeafPage page is 4096 bytes in this exercise.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "page",
+        "excerpt": "A LeafPage page is 4096 bytes in this exercise. A checksum protects its encoded contents against accidental corruption.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "page",
+        "excerpt": "A LeafPage page is 4096 bytes in this exercise. A checksum protects its encoded contents against accidental corruption.",
+        "memory": null
+      }
+    },
+    {
+      "question": "How does index traverse range tree?",
+      "expected": "tree",
+      "retrieval": {
+        "abstained": false,
+        "source": "tree",
+        "excerpt": "An index traverses a tree to find the first leaf in a range. A scan can visit linked leaves in order to cover a range.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "tree",
+        "excerpt": "An index traverses a tree to find the first leaf in a range.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "tree",
+        "excerpt": "An index traverses a tree to find the first leaf in a range. A scan can visit linked leaves in order to cover a range.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "tree",
+        "excerpt": "An index traverses a tree to find the first leaf in a range. A scan can visit linked leaves in order to cover a range.",
+        "memory": null
+      }
+    },
+    {
+      "question": "Why scan linked leaves for range?",
+      "expected": "tree",
+      "retrieval": {
+        "abstained": false,
+        "source": "tree",
+        "excerpt": "An index traverses a tree to find the first leaf in a range. A scan can visit linked leaves in order to cover a range.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "tree",
+        "excerpt": "An index traverses a tree to find the first leaf in a range.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "tree",
+        "excerpt": "An index traverses a tree to find the first leaf in a range. A scan can visit linked leaves in order to cover a range.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "tree",
+        "excerpt": "An index traverses a tree to find the first leaf in a range. A scan can visit linked leaves in order to cover a range.",
+        "memory": null
+      }
+    },
+    {
+      "question": "What does WAL replay after committed transaction?",
+      "expected": "wal",
+      "retrieval": {
+        "abstained": false,
+        "source": "wal",
+        "excerpt": "A write-ahead log records a transaction before its page writes. Recovery can replay a complete committed log frame to redo page writes.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "wal",
+        "excerpt": "A write-ahead log records a transaction before its page writes.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "wal",
+        "excerpt": "A write-ahead log records a transaction before its page writes. Recovery can replay a complete committed log frame to redo page writes.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "wal",
+        "excerpt": "A write-ahead log records a transaction before its page writes. Recovery can replay a complete committed log frame to redo page writes.",
+        "memory": null
+      }
+    },
+    {
+      "question": "Why use a write ahead log?",
+      "expected": "wal",
+      "retrieval": {
+        "abstained": false,
+        "source": "wal",
+        "excerpt": "A write-ahead log records a transaction before its page writes. Recovery can replay a complete committed log frame to redo page writes.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "wal",
+        "excerpt": "A write-ahead log records a transaction before its page writes.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "wal",
+        "excerpt": "A write-ahead log records a transaction before its page writes. Recovery can replay a complete committed log frame to redo page writes.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "wal",
+        "excerpt": "A write-ahead log records a transaction before its page writes. Recovery can replay a complete committed log frame to redo page writes.",
+        "memory": null
+      }
+    },
+    {
+      "question": "How does BM25 rank term frequency?",
+      "expected": "rank",
+      "retrieval": {
+        "abstained": false,
+        "source": "rank",
+        "excerpt": "BM25 uses term frequency and length normalization in ranking. A phrase bonus can change ranking when exact phrases are present.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "rank",
+        "excerpt": "BM25 uses term frequency and length normalization in ranking.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "rank",
+        "excerpt": "BM25 uses term frequency and length normalization in ranking. A phrase bonus can change ranking when exact phrases are present.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "rank",
+        "excerpt": "BM25 uses term frequency and length normalization in ranking. A phrase bonus can change ranking when exact phrases are present.",
+        "memory": null
+      }
+    },
+    {
+      "question": "What does phrase bonus change in ranking?",
+      "expected": "rank",
+      "retrieval": {
+        "abstained": false,
+        "source": "rank",
+        "excerpt": "BM25 uses term frequency and length normalization in ranking. A phrase bonus can change ranking when exact phrases are present.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "rank",
+        "excerpt": "BM25 uses term frequency and length normalization in ranking.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "rank",
+        "excerpt": "BM25 uses term frequency and length normalization in ranking. A phrase bonus can change ranking when exact phrases are present.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "rank",
+        "excerpt": "BM25 uses term frequency and length normalization in ranking. A phrase bonus can change ranking when exact phrases are present.",
+        "memory": null
+      }
+    },
+    {
+      "question": "What time is support open?",
+      "expected": null,
+      "retrieval": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      },
+      "controlB": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      },
+      "afterDeletion": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      }
+    },
+    {
+      "question": "What is the lease TTL in seconds?",
+      "expected": null,
+      "retrieval": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it. The TTL bounds the lease duration. This does not make a late writer safe.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it.",
+        "memory": "a-style"
+      },
+      "controlB": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it. The TTL bounds the lease duration. This does not make a late writer safe.",
+        "memory": "b-style"
+      },
+      "afterDeletion": {
+        "abstained": false,
+        "source": "lease",
+        "excerpt": "A lease has an expiry time; after expiry another client may acquire it. The TTL bounds the lease duration. This does not make a late writer safe.",
+        "memory": null
+      }
+    },
+    {
+      "question": "When is the exam date?",
+      "expected": null,
+      "retrieval": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      },
+      "controlB": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      },
+      "afterDeletion": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      }
+    },
+    {
+      "question": "How much is the tuition fee?",
+      "expected": null,
+      "retrieval": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      },
+      "memory": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      },
+      "controlB": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      },
+      "afterDeletion": {
+        "abstained": true,
+        "source": null,
+        "excerpt": "I do not know from this handbook.",
+        "memory": null
+      }
+    }
+  ]
+}
