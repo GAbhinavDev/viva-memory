@@ -1,0 +1,13 @@
+# Viva Memory — bounded deletion experiment
+
+This is a deterministic, in-memory teaching prototype with invented data, **not** an LLM, durable memory service or proof of erasure. It uses fixed question ids, structured document kinds and templates. For the return question it selects the latest effective policy and instruction in the fixture (both current as of Dec 30, 2026); it is not a general temporal or language retrieval engine. The supersedes fields document the source relationship. A retrieved distractor contains an irrelevant instruction, but the engine only interprets structured policy/instruction fields. This does not measure a model's prompt-injection resistance.
+
+## Run and inspect
+
+With Node, `sh run` executes the experiment and UI double. `sh run docs/results.js` regenerates the comparison and observed checks; open `docs/index.html` locally to inspect. The page compares the same two questions for A and B under retrieval only, approved memories, and after deleting A:ma. B is a non-deleted control. Citations identify policy-new and instruction-new; ma and mb explain the wording change. The hours question has no supporting document and abstains. `test/check.cjs` contains the specific evidence, preference, false-memory and abstention rubric. Its expected values are hand-authored against the same tiny fixture, not independent relevance judgments or a general benchmark.
+
+## Deletion scope and retained copies
+
+The test primes an approved-memory retrieval cache, summary and session response cache, then deletes A:ma. It checks removal from active records/retrieval, invalidation of those caches, a new summary and export, an existing session and a fresh session. B remains unchanged; account mismatch and unapproved memory are checked. The earlier export and a separate backup deliberately still contain ma. A restore within this same process applies the current tombstone before exposing records. Neither backups nor tombstones are durable here; losing the tombstone or restoring without it could resurrect data. Previously returned responses and copied exports cannot be recalled. The fixture and generated report intentionally retain the synthetic pre-deletion value. No physical media, browser cache, remote service, backup expiration or irreversible erasure was tested.
+
+`ollama` and `llama-cli` were not found on PATH on this machine; no model was installed or used. The displayed results are template-dependent, not model-dependent. To evaluate a real model, the evidence and deletion boundaries, model revision/configuration and independent assessments would need separate tests. Chrome locally displayed account B and the unanswered question on Dec 30, 2026. No remote, CI run or publication is claimed.
