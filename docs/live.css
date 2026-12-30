@@ -1,0 +1,11 @@
+#ask-form { display:grid; gap:10px; max-width:700px; }
+#ask-form label, label[for="preference"], label[for="scratch"] { display:block; font-weight:700; }
+input, textarea, button { font:inherit; }
+input, textarea { box-sizing:border-box; width:100%; border:1px solid #8a9ab4; border-radius:8px; padding:10px; background:white; color:#17273b; }
+button { border:1px solid #204d8a; border-radius:8px; padding:10px 16px; background:#204d8a; color:white; cursor:pointer; }
+button:hover { background:#173b6b; }
+:focus-visible { outline:3px solid #cc6b00; outline-offset:3px; }
+#result { margin-top:18px; padding:16px; background:#f0f5fb; border-left:4px solid #204d8a; border-radius:6px; overflow-wrap:anywhere; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#17273b; color:#f7faff; padding:14px; border-radius:6px; }
+#sources p { border-bottom:1px solid #d8dfec; padding-bottom:8px; }
+.controls { margin-top:12px; }
